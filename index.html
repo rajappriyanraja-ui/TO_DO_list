@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Interactive To-Do List</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+        </div>
+        <div>
+          <h1>TaskFlow</h1>
+          <p class="subtitle">Stay organized — saved automatically in your browser</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        class="icon-btn theme-toggle"
+        aria-label="Toggle dark mode"
+        title="Toggle theme"
+      >
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5" />
+          <line x1="12" y1="1" x2="12" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="23" />
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+          <line x1="1" y1="12" x2="3" y2="12" />
+          <line x1="21" y1="12" x2="23" y2="12" />
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+    </header>
+
+    <main class="todo-card">
+      <!-- Task Input Bar -->
+      <section class="input-section" aria-label="Add a new task">
+        <div class="input-row">
+          <input
+            type="text"
+            id="task-input"
+            class="task-input"
+            placeholder="What needs to be done? (Press Enter to add)"
+            maxlength="160"
+            autocomplete="off"
+            aria-label="New task description"
+          />
+          <select id="priority-select" class="priority-select" aria-label="Task priority">
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+          <button type="button" id="add-task-btn" class="add-btn">
+            <span>Add Task</span>
+          </button>
+        </div>
+        <p id="input-error" class="input-error" role="alert" aria-live="polite"></p>
+      </section>
+
+      <!-- Progress & Stats -->
+      <section class="stats-section" aria-label="Task statistics">
+        <div class="stats-row">
+          <div class="stat-pills">
+            <span class="stat-pill"><strong id="total-count">0</strong> Total</span>
+            <span class="stat-pill"><strong id="active-count">0</strong> Active</span>
+            <span class="stat-pill"><strong id="completed-count">0</strong> Done</span>
+          </div>
+          <span id="progress-label" class="progress-label">0% complete</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </section>
+
+      <!-- Filters & Search -->
+      <section class="toolbar" aria-label="Filter and search tasks">
+        <div class="filter-tabs" role="tablist" aria-label="Filter tasks by status">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-filter="active" role="tab" aria-selected="false">Active</button>
+          <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+        </div>
+
+        <div class="toolbar-actions">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Filter tasks..."
+            aria-label="Search tasks"
+          />
+          <button type="button" id="clear-completed-btn" class="clear-btn" disabled>
+            Clear Done
+          </button>
+        </div>
+      </section>
+
+      <!-- Task List -->
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M8 9h8" />
+            <path d="M8 13h5" />
+          </svg>
+        </div>
+        <h2 id="empty-title">No tasks yet</h2>
+        <p id="empty-subtitle">Add your first task above to get started.</p>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>Tip: Double-click a task to edit it. Data persists across page reloads via <code>localStorage</code>.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
